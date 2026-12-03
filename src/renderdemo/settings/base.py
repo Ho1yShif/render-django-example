@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     "tailwind",
     "tuxedo",
     "renderdemo",
-    "busybee",
+    "wfdemo",
 ]
 
 MIDDLEWARE = [
@@ -116,7 +116,7 @@ USE_I18N = True
 USE_TZ = True
 
 # Abstract user
-AUTH_USER_MODEL = "busybee.User"
+AUTH_USER_MODEL = "wfdemo.User"
 
 TAILWIND_APP_NAME = "tuxedo"
 

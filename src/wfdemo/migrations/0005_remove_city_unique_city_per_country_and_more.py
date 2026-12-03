@@ -6,7 +6,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('busybee', '0004_dailyweathersummary'),
+        ('wfdemo', '0004_dailyweathersummary'),
     ]
 
     operations = [

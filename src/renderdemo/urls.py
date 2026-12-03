@@ -21,7 +21,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", include("busybee.urls")),
+    path("", include("wfdemo.urls")),
 ]
 
 if settings.DEBUG:

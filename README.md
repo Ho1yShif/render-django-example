@@ -75,7 +75,7 @@ brew install render
 ## Django project structure
 
 - `renderdemo/` - the Django app
-- `busybee` - the app where I have the workflow implemented
+- `wfdemo` - the app where I have the workflow implemented
 
 ## On Render.com
 

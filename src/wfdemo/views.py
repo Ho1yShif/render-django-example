@@ -4,4 +4,4 @@ from django.views.generic import TemplateView
 
 # Create your views here.
 class Rootview(TemplateView):
-    template_name = "busybee/index.html"
+    template_name = "wfdemo/index.html"
