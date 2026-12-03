@@ -1,13 +1,7 @@
 # Django sample for Render
 > A Django template for Render
 
-> [!CAUTION]
-> This project is currently under development, don't deploy if you this notice
-
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anomaly/django-render-sample)
-
-> [!WARNING]
-> Render Workflows does not support Blueprint, you will have to follow the documented steps to register your Workflow worker.
 
 This is a sample Django project that demonstrates the use of Render technologies inside of the Django context. In particular it seeks to demonstrate:
 
@@ -19,7 +13,6 @@ We also include:
 
 - A minimal `blueprint` to deploy this project to Render
 - Instructions for running the project locally
-
 
 ## Setup for development
 
