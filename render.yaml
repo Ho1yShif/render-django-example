@@ -43,3 +43,19 @@ projects:
                   property: connectionString
               - key: WEB_CONCURRENCY
                 value: 4
+          # Render Workflows - no service-level plan, compute is set per task in code
+          - type: workflow
+            name: django-render-demo-workflows
+            runtime: python
+            region: singapore
+            repo: https://github.com/anomaly/render-django-example.git
+            buildCommand: "uv sync --frozen"
+            startCommand: "./bin/run_workflows.sh"
+            envVars:
+              - fromGroup: django-render-demo
+              - key: PYTHON_VERSION
+                value: 3.14.3
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: django-render-demo-db
+                  property: connectionString
