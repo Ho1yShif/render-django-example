@@ -5,7 +5,7 @@ import logfire
 from faker import Faker
 
 from asgiref.sync import sync_to_async
-from render_sdk import Workflows
+from render_sdk import TaskContext, Workflows
 
 from wfdemo.models import (
     Box,
@@ -19,41 +19,42 @@ app = Workflows()
 
 async def populate_box() -> Box:
     """Creates dummy data for a box."""
-    with logfire.span("populate_box"):
-        logfire.info("Populating box data")
-        return Box(
-            # TODO: do product names
-            name=fake.name(),
-            company=fake.company()
-        )
+    # with logfire.span("populate_box"):
+    #     logfire.info("Populating box data")
+    return Box(
+        # TODO: do product names
+        name=fake.name(),
+        company=fake.company()
+    )
 
 async def populate_dimensions_measurement() -> list[DimensionsMeasurement]:
     """Creates dummy data for a dimensions measurement."""
-    with logfire.span("populate_dimensions_measurement"):
-        logfire.info("Populating dimensions measurement")
+    # with logfire.span("populate_dimensions_measurement"):
+    #     logfire.info("Populating dimensions measurement")
 
-        scale_factor = math.exp(random.gauss(1, 2))
+    scale_factor = math.exp(random.gauss(1, 2))
 
-        return DimensionsMeasurement(
-            width_m = random.uniform(0.75, 1.25) * scale_factor,
-            height_m = random.uniform(0.75, 1.25) * scale_factor,
-            length_m = random.uniform(0.75, 1.25) * scale_factor
-        )
+    return DimensionsMeasurement(
+        width_m = random.uniform(0.75, 1.25) * scale_factor,
+        height_m = random.uniform(0.75, 1.25) * scale_factor,
+        length_m = random.uniform(0.75, 1.25) * scale_factor
+    )
 
 async def populate_weight_measurement() -> list[WeightMeasurement]:
     """Creates dummy data for a weight measurement."""
-    with logfire.span("populate_weight_measurement"):
-        logfire.info("Populating weight measurement")
-        return WeightMeasurement(
-            mass_kg = random.gauss(5, 2.5)
-        )
+    # with logfire.span("populate_weight_measurement"):
+    #     logfire.info("Populating weight measurement")
+    return WeightMeasurement(
+        mass_kg = random.gauss(5, 2.5)
+    )
 
-# Creates dummy data for a specified number of boxes.
 @app.task
-async def populate_box_datas(num_boxes: int) -> list[Box]:
-    with logfire.span("Populating box data"):
-        logfire.info("Populating box datas", num_boxes=num_boxes)
-        boxes = [populate_box() for _ in range(1, num_boxes)]
+async def populate_box_datas(_: TaskContext, num_boxes: int):
+    """Creates dummy data for a specified number of boxes in the database."""
+    # with logfire.span("Populating box data"):
+    #     logfire.info("Populating box datas", num_boxes=num_boxes)
+    boxes = [await populate_box() for _ in range(1, num_boxes)]
 
-        logfire.info("Populated box datas", boxes)
-        return boxes
+    await sync_to_async(Box.objects.bulk_create)(boxes)
+
+        # logfire.info("Populated and saved box data", num_boxes=num_boxes)
