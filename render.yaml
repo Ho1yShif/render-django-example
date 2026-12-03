@@ -6,7 +6,7 @@ envVarGroups:
       - key: LOGFIRE_API_KEY
         sync: false
       - key: DJANGO_SETTINGS_MODULE
-        value: rango.settings.render
+        value: renderdemo.settings.render
       - key: LOGIRE_ENV
         value: render
       - key: SECRET_KEY
@@ -32,7 +32,7 @@ projects:
             runtime: python
             region: singapore
             buildCommand: "./bin/build.sh"
-            startCommand: "cd src && uv run gunicorn rango.asgi:application -k uvicorn.workers.UvicornWorker"
+            startCommand: "cd src && uv run gunicorn renderdemo.asgi:application -k uvicorn.workers.UvicornWorker"
             envVars:
               - fromGroup: django-render-demo
               - key: PYTHON_VERSION

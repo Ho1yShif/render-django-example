@@ -32,7 +32,7 @@ brew install direnv
 Use this template for a `.envrc` file and adjust the values as needed.
 
 ```envrc
-export DJANGO_SETTINGS_MODULE=rango.settings.dev
+export DJANGO_SETTINGS_MODULE=renderdemo.settings.dev
 export POSTGRES_DB=django
 export POSTGRES_HOST=localhost
 export POSTGRES_USER=postgres
@@ -74,9 +74,7 @@ brew install render
 
 ## Django project structure
 
-For giggles I called the Django app `rango` (Render and Django, also [a western comedy film](https://en.wikipedia.org/wiki/Rango_(2011_film)))
-
-- `rango/` - the Django app
+- `renderdemo/` - the Django app
 - `busybee` - the app where I have the workflow implemented
 
 ## On Render.com
