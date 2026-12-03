@@ -23,8 +23,8 @@ projects:
           - name: django-render-demo-db
             region: singapore
             plan: basic-256mb
-            databaseName: rango
-            user: rango
+            databaseName: djangodemo
+            user: djangodemo
         services:
           - type: web
             plan: standard
