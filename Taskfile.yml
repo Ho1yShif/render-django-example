@@ -76,11 +76,11 @@ tasks:
     desc: get a bash session on the api container
     cmds:
       - docker compose exec {{.PROJ_NAME}} sh -c "bash"
-  dev:render-worker:
+  dev:render:worker:
     desc: run the render worker
     cmds:
       - cd src; render workflows dev --debug -- uv run python manage.py render_workflows_worker
-  dev:render-console:
+  dev:render:console:
     desc: run the render console
     cmds:
       - render workflows tasks list --local
