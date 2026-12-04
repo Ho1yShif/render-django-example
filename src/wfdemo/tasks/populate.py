@@ -1,3 +1,4 @@
+import asyncio
 import math
 import random
 
@@ -23,33 +24,35 @@ async def populate_box() -> Box:
     #     logfire.info("Populating box data")
     return Box(
         # TODO: do product names
-        name=fake.name(),
+        name=fake.random_company_product(),
         company=fake.company()
     )
 
-async def populate_dimensions_measurement() -> list[DimensionsMeasurement]:
+async def populate_dimensions_measurement(box: Box) -> list[DimensionsMeasurement]:
     """Creates dummy data for a dimensions measurement."""
     # with logfire.span("populate_dimensions_measurement"):
     #     logfire.info("Populating dimensions measurement")
 
     scale_factor = math.exp(random.gauss(1, 2))
 
-    return DimensionsMeasurement(
+    return DimensionsMeasurement.objects.create(
+        box=box,
         width_m = random.uniform(0.75, 1.25) * scale_factor,
         height_m = random.uniform(0.75, 1.25) * scale_factor,
         length_m = random.uniform(0.75, 1.25) * scale_factor
     )
 
-async def populate_weight_measurement() -> list[WeightMeasurement]:
+async def populate_weight_measurement(box: Box) -> list[WeightMeasurement]:
     """Creates dummy data for a weight measurement."""
     # with logfire.span("populate_weight_measurement"):
     #     logfire.info("Populating weight measurement")
-    return WeightMeasurement(
+    return WeightMeasurement.objects.create(
+        box=box,
         mass_kg = random.gauss(5, 2.5)
     )
 
 @app.task
-async def populate_box_datas(_: TaskContext, num_boxes: int):
+async def populate_box_datas(ctx: TaskContext, num_boxes: int):
     """Creates dummy data for a specified number of boxes in the database."""
     # with logfire.span("Populating box data"):
     #     logfire.info("Populating box datas", num_boxes=num_boxes)
@@ -57,7 +60,16 @@ async def populate_box_datas(_: TaskContext, num_boxes: int):
 
     await sync_to_async(Box.objects.bulk_create)(boxes)
 
+    tasks = []
+    for box in boxes:
+        tasks.append(ctx.run(populate_dimensions_measurement(box)))
+        tasks.append(ctx.run(await populate_weight_measurement(box)))
+
         # logfire.info("Populated and saved box data", num_boxes=num_boxes)
+
+    # TODO:
+    # process_batch()
+    await asyncio.gather(*tasks)
 
 def _cull_box_datas(num_boxes: int):
     Box.objects.filter(
@@ -69,4 +81,6 @@ async def cull_box_datas(_: TaskContext, num_boxes: int):
     """Deletes a specified number of boxes from the end of database."""
     
     await sync_to_async(_cull_box_datas)(num_boxes)
+
+    # The measurements will be automatically removed thanks to their foreign keys.
     

@@ -5,9 +5,18 @@ import logging
 
 from render import Render
 
-# Create your views here.
+from wfdemo.models import Box
+
 class Rootview(TemplateView):
     template_name = "wfdemo/index.html"
+
+    def get(self, request):
+        # The client needs the boxes on page load.
+        return render(
+            request,
+            self.template_name,
+            context={"boxes": Box.objects.all()}
+        )
 
     def post(self, request, *args, **kwargs):
         num_boxes = int(request.POST.get("num_boxes"))

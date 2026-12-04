@@ -84,14 +84,36 @@ body {
   text-align: center;
 }
 
+#section-container {
+  display: flex;
+  flex-direction: row;
+}
+
 #control-panel {
   width: 30%;
-  float: left;
 }
 #box-view {
   width: 70%;
-  float: right;
 }
 .section {
   background-color: #ddd;
+  margin: 1rem;
+}
+.section h2 {
+  text-align: center;
+}
+
+.leeway-constraint {
+  margin-top: 0.5rem;
+}
+.constraint:not(:has(input:checked)) {
+  color: #666;
+}
+.constraint:not(:has(input:checked)) input[type="range"] {
+  opacity: 0.5;
+}
+
+.group-btn {
+  margin-left: 50%;
+  transform: translateX(-50%);
 }
