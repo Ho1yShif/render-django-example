@@ -23,8 +23,7 @@ async def populate_box() -> Box:
     # with logfire.span("populate_box"):
     #     logfire.info("Populating box data")
     return Box(
-        # TODO: do product names
-        name=fake.random_company_product(),
+        name=fake.word(),
         company=fake.company()
     )
 
@@ -56,7 +55,7 @@ async def populate_box_datas(ctx: TaskContext, num_boxes: int):
     """Creates dummy data for a specified number of boxes in the database."""
     # with logfire.span("Populating box data"):
     #     logfire.info("Populating box datas", num_boxes=num_boxes)
-    boxes = [await populate_box() for _ in range(1, num_boxes)]
+    boxes = [await populate_box() for _ in range(num_boxes)]
 
     await sync_to_async(Box.objects.bulk_create)(boxes)
 
