@@ -16,8 +16,12 @@ We also include:
 
 ## Problem context
 
+To demonstrate the use of Workflows to run `tasks` and `sub tasks` we've outlined the the following scenario:
+
 - Create a list of dummy data for the cardboard boxes. (Each box has dimensions and a weight.)
-- Group the boxes together into collections of size N (N is user-specified.). Ensure that the total volume of a group candidate closely matches a user-specified threshold. Ensure that the total weight of a group candidate does not exceed a user-specified threshold.
+- Group the boxes together into collections of size N (N is user-specified.). 
+- Ensure that the total volume of a group candidate closely matches a user-specified threshold. 
+- Ensure that the total weight of a group candidate does not exceed a user-specified threshold.
 - Put outlier boxes which weren't cleanly grouped into the outlier bin.
 
 ## Setup for development
@@ -25,25 +29,16 @@ We also include:
 Install before you begin:
 - [Taskfile](https://taskfile.dev/)
 - [direnv](https://direnv.net/)
+- [uv](https://docs.astral.sh/uv/)
+- [Render SDK](https://pypi.org/project/render-sdk/)
+
+You will also require:
+- Postgres 
 
 `direnv` automatically loads and unloads environment variables from your `.envrc` file on your current directory. Install this via `brew`:
 
 ```bash
 brew install direnv
-```
-
-Use this template for a `.envrc` file and adjust the values as needed.
-
-```envrc
-export DJANGO_SETTINGS_MODULE=renderdemo.settings.dev
-export POSTGRES_DB=django
-export POSTGRES_HOST=localhost
-export POSTGRES_USER=postgres
-export POSTGRES_PASSWORD=postgres
-export POSTGRES_PORT=5432
-
-# Always set this for Render workflows to run locally
-RENDER_USE_LOCAL_DEV=true
 ```
 
 Each time you modify `.envrc`, run `direnv allow` to reload the environment variables.
@@ -63,6 +58,12 @@ brew install go-task
 task # will show you the available tasks
 ```
 
+You will require the Render CLI to assist with your developing Render Workflows, install it with the handy `brew` command below.
+
+```bash
+brew install render
+```
+
 Make sure you create a databae for your project and `GRANT` the necessary privileges to the `postgres` user.
 
 ```psql
@@ -70,21 +71,33 @@ CREATE DATABASE django;
 GRANT ALL PRIVILEGES ON DATABASE django TO postgres;
 ```
 
-### Render Workflows
+> Django migration should populate the tables required
 
-You will require the Render CLI to assist with your developing Render Workflows, install it with the handy `brew` command below.
+Use this template for a `.envrc` file and adjust the values as needed:
 
-```bash
-brew install render
+```envrc
+export DJANGO_SETTINGS_MODULE=renderdemo.settings.dev
+export POSTGRES_DB=django
+export POSTGRES_HOST=localhost
+export POSTGRES_USER=postgres
+export POSTGRES_PASSWORD=postgres
+export POSTGRES_PORT=5432
+
+# Always set this for Render workflows to run locally
+RENDER_USE_LOCAL_DEV=true
 ```
+
+Use the following `task` commands to run the servers locally:
+- `dev:run` - run the Django development server
+- `dev:render:worker` - run the render worker
+
+These are useful to peek into the queues:
+- `dev:render:console` - run the render console
 
 ## Django project structure
 
 - `renderdemo/` - the Django app
-- `wfdemo` - the app where I have the workflow implemented
-
-## On Render.com
-
+- `wfdemo` - Render workflow demonstration
 
 ## Resources
 - [Deploy a Django App on Render](https://render.com/docs/deploy-django)
