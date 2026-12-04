@@ -83,3 +83,15 @@ body {
 #content h1 {
   text-align: center;
 }
+
+#control-panel {
+  width: 30%;
+  float: left;
+}
+#box-view {
+  width: 70%;
+  float: right;
+}
+.section {
+  background-color: #ddd;
+}

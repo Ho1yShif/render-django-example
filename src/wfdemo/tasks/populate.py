@@ -59,9 +59,14 @@ async def populate_box_datas(_: TaskContext, num_boxes: int):
 
         # logfire.info("Populated and saved box data", num_boxes=num_boxes)
 
+def _cull_box_datas(num_boxes: int):
+    Box.objects.filter(
+        id__in=Box.objects.order_by('-id').values_list('id', flat=True)[:num_boxes]
+    ).delete()
+
 @app.task
 async def cull_box_datas(_: TaskContext, num_boxes: int):
     """Deletes a specified number of boxes from the end of database."""
     
-    # TODO: Efficiency
-    Box.objects.order_by('-id')[:num_boxes].delete()
+    await sync_to_async(_cull_box_datas)(num_boxes)
+    

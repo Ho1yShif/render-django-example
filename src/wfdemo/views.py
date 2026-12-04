@@ -11,11 +11,26 @@ class Rootview(TemplateView):
 
     def post(self, request, *args, **kwargs):
         num_boxes = int(request.POST.get("num_boxes"))
-        logging.error(request.POST)
+        action = kwargs.get("action")
 
         # Trigger workflow
         render_client = Render()
-        task_run = render_client.workflows.start_task(
-            "populate_box_datas", [num_boxes])
 
-        return render(request, self.template_name, context={"task_run": task_run.id})
+        if action == "populate":
+            task_run = render_client.workflows.start_task(
+                "populate_box_datas", [num_boxes])
+        elif action == "cull":
+            task_run = render_client.workflows.start_task(
+                "cull_box_datas", [num_boxes])
+        else:
+            return render(
+                request,
+                self.template_name,
+                {"error": "Invalid action"}
+            )
+
+        return render(
+            request,
+            self.template_name,
+            context={"task_run": task_run.id}
+        )
