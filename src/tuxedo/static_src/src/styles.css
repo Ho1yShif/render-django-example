@@ -16,7 +16,7 @@
 }
 
 .size-input {
-  background-image: linear-gradient(to bottom, #fff 0%, #fff 10%, transparent 10%, transparent 90%, #fff 90%),
+  background-image: linear-gradient(to bottom, var(--content-bg-color) 0%, var(--content-bg-color) 10%, transparent 10%, transparent 90%, var(--content-bg-color) 90%),
                     linear-gradient(to right, transparent 10%, #666 10%, #666 90%, transparent 90%);
   background-size: 20px 20px;
   display: inline-block;
@@ -32,4 +32,54 @@
 .size-input-3 {
   width: 60px;
   height: 60px;
+}
+
+h1 {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+h3 {
+  font-size: 1.17em;
+  font-weight: bold;
+}
+
+h4 {
+  font-size: 1em;
+  font-weight: bold;
+}
+
+h5 {
+  font-size: 0.83em;
+  font-weight: bold;
+}
+
+h6 {
+  font-size: 0.67em;
+  font-weight: bold;
+}
+
+body {
+  background-color: #666
+}
+
+#content {
+  --content-bg-color: #fff;
+  background-color: var(--content-bg-color);
+  padding-top: 1rem;
+  position: absolute;
+  top: 5rem;
+  width: 85%;
+  min-width: 50rem;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+#content h1 {
+  text-align: center;
 }
