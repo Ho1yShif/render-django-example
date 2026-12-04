@@ -1,3 +1,5 @@
+from dataclasses import asdict
+
 from django.shortcuts import render
 from django.views.generic import TemplateView
 
@@ -20,16 +22,21 @@ class Rootview(TemplateView):
         )
 
     def post(self, request, *args, **kwargs):
-        num_boxes = int(request.POST.get("num_boxes"))
         action = kwargs.get("action")
 
         # Trigger workflow
         render_client = Render()
 
         if action == "populate":
+            # TODO: Copynpaste (? possibly fine)
+            num_boxes = int(request.POST.get("num_boxes"))
+
             task_run = render_client.workflows.start_task(
                 "populate_box_datas", [num_boxes])
         elif action == "cull":
+            # TODO: Copynpaste (? possibly fine)
+            num_boxes = int(request.POST.get("num_boxes"))
+            
             task_run = render_client.workflows.start_task(
                 "cull_box_datas", [num_boxes])
         elif action == "group":
@@ -48,7 +55,7 @@ class Rootview(TemplateView):
             )
             
             task_run = render_client.workflows.start_task(
-                "group_boxes",  [constraints]
+                "group_boxes", [asdict(constraints)]
             )
         else:
             return render(

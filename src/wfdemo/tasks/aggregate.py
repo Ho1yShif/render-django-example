@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 import random
 
 import logfire
@@ -55,6 +56,7 @@ async def calculate_group_mass_kg(group_weights: WeightMeasurementGroup) -> floa
 # Tasks
 # -----------------
 
+@dataclass
 class GroupingConstraints:
     group_size: int
     target_total_volume: float | None
