@@ -58,3 +58,7 @@ async def populate_box_datas(_: TaskContext, num_boxes: int):
     await sync_to_async(Box.objects.bulk_create)(boxes)
 
         # logfire.info("Populated and saved box data", num_boxes=num_boxes)
+
+async def cull_box_datas(_: TaskContext, num_boxes: int):
+    """Deletes a specified number of boxes from the end of database."""
+    # Box.objects
