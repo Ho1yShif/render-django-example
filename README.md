@@ -14,7 +14,17 @@ We also include:
 - A minimal `blueprint` to deploy this project to Render
 - Instructions for running the project locally
 
+## Problem context
+
+- Create a list of dummy data for the cardboard boxes. (Each box has dimensions and a weight.)
+- Group the boxes together into collections of size N (N is user-specified.). Ensure that the total volume of a group candidate closely matches a user-specified threshold. Ensure that the total weight of a group candidate does not exceed a user-specified threshold.
+- Put outlier boxes which weren't cleanly grouped into the outlier bin.
+
 ## Setup for development
+
+Install before you begin:
+- [Taskfile](https://taskfile.dev/)
+- [direnv](https://direnv.net/)
 
 `direnv` automatically loads and unloads environment variables from your `.envrc` file on your current directory. Install this via `brew`:
 
@@ -31,6 +41,9 @@ export POSTGRES_HOST=localhost
 export POSTGRES_USER=postgres
 export POSTGRES_PASSWORD=postgres
 export POSTGRES_PORT=5432
+
+# Always set this for Render workflows to run locally
+RENDER_USE_LOCAL_DEV=true
 ```
 
 Each time you modify `.envrc`, run `direnv allow` to reload the environment variables.

@@ -1,16 +1,14 @@
 {% extends "base.html" %}
+{% block title %}Workflow Demo{% endblock %}
 {% block content %}
 
-<ul>
-    <li>Workflow run 1</li>
-    <li>Workflow run 2</li>
-    <li>Workflow run 3</li>
-    <li>Workflow run 4</li>
-</ul>
+{% if task_run %}
+<p>Task run ID: {{ task_run }}</p>
+{% endif %}
 
-<button>Trigger workflow</button>
-
-<button>Refresh boxes</button>
-<div id="box-view"></div>
+<form method="post" action="{% url 'root' %}">
+    {% csrf_token %}
+    <button class="border border-slate-400 px-4 py-2 bg-slate-50" type="submit">Trigger workflow</button>
+</form>
 
 {% endblock %}
