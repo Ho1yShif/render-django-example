@@ -2,95 +2,18 @@
 {% block title %}Workflow Demo{% endblock %}
 {% block content %}
 
-<div id="content">
-    <h1 class="text-align-center">Dashboard</h1>
+<h1 class="text-align-center">Dashboard</h1>
 
-    <div id="section-container">
-        <div id="control-panel" class="section">
-            <h2>Control Panel</h2>
+<div hx-get="{% url 'show-boxes' %}" hx-trigger="every 2s">
+</div>
 
-            <form id="amount-input" method="post" action="{% url 'root' %}">
-                <h3>Add/Remove Boxes</h3>
-                
-                {% csrf_token %}
+<div hx-get="{% url 'add-boxes' %}" hx-trigger="load">
+</div>
 
-                <label>
-                    <input type="radio" name="num_boxes" value="10" />
-                    <div class="size-input size-input-1"></div>
-                    10
-                </label>
-                <label>
-                    <input type="radio" name="num_boxes" value="100" />
-                    <div class="size-input size-input-2"></div>
-                    100
-                </label>
-                <label>
-                    <input type="radio" name="num_boxes" value="1000" />
-                    <div class="size-input size-input-3"></div>
-                    1000
-                </label>
+<div hx-get="{% url 'remove-boxes' %}" hx-trigger="load">
+</div>
 
-                <button hx-post="/populate" hx-trigger="click" hx-target="body" hx-swap="outerHTML" class="border border-slate-400 px-4 py-2 bg-slate-50">Add boxes</button>
-                <button hx-post="/cull" hx-trigger="click" hx-target="body" hx-swap="outerHTML" class="border border-slate-400 px-4 py-2 bg-slate-50">Cull boxes</button>
-            </form>
-
-            <form>
-                <h3>Constraints</h3>
-                <div class="constraint">
-                    <input type="checkbox" checked />
-                    
-                    <label>
-                        Average volume
-                        <input type="range" name="constraints_volume" min="1" max="3" step="0.1" />
-                    </label>
-                </div>
-                <div class="constraint">
-                    <input type="checkbox" />
-
-                    <label>
-                        Average weight
-                        <input type="range" name="constraints_weight" min="2" max="10" step="0.5" />
-                    </label>
-                </div>
-                <div class="constraint">
-                    <input type="checkbox" />
-
-                    <label>
-                        Average surface area
-                        <input type="range" name="constraints_surface_area" min="1" max="3" step="0.2" />
-                    </label>
-                </div>
-
-                <!-- TODO: leeway-constraint class name needs to be renamed to group-size-constraint -->
-                <div class="constraint leeway-constraint">
-                    <input type="checkbox" checked />
-
-                    <label>
-                        Group size
-                        <input type="range" name="constraints_size" min="0" max="20" step="1" />
-                    </label>
-                </div>
-                <div class="constraint">
-                    <input type="checkbox" checked />
-
-                    <label>
-                        Leeway
-                        <input type="range" name="constraints_leeway" min="0.1" max="1" step="0.1" />
-                    </label>
-                </div>
-                
-                <button hx-post="/group" hx-trigger="click" hx-target="body" hx-swap="outerHTML" class="border border-slate-400 px-4 py-2 bg-slate-50 group-btn">Group Boxes</button>
-            </form>
-        </div>
-
-        <div id="box-view" class="section">
-            <h2>Boxes ({{ boxes|length }})</h2>
-
-            {% for box in boxes %}
-                <p>{{ box }}</p>
-            {% endfor %}
-        </div>
-    </div>
+<div hx-get="{% url 'constraints' %}" hx-trigger="load">
 </div>
 
 {% endblock %}

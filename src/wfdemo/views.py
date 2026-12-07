@@ -10,16 +10,32 @@ from render import Render
 from wfdemo.models import Box
 from wfdemo.tasks.aggregate import GroupingConstraints
 
+class AddBoxesView(TemplateView):
+    template_name = "wfdemo/boxes_add.html"
+
+    def post(self, request, *args, **kwargs):
+        pass
+
+class RemoveBoxesView(TemplateView):
+    template_name = "wfdemo/boxes_remove.html"
+
+    def post(self, request, *args, **kwargs):
+        pass
+
+class ConstraintsView(TemplateView):
+    template_name = "wfdemo/constraints.html"
+
+    def post(self, request, *args, **kwargs):
+        pass
+
+class ShowBoxesView(TemplateView):
+    template_name = "wfdemo/boxes_list.html"
+
+    def get_context_data(self, **kwargs):
+        return {"boxes": Box.objects.all()}
+
 class Rootview(TemplateView):
     template_name = "wfdemo/index.html"
-
-    def get(self, request):
-        # The client needs the boxes on page load.
-        return render(
-            request,
-            self.template_name,
-            context={"boxes": Box.objects.all()}
-        )
 
     def post(self, request, *args, **kwargs):
         action = kwargs.get("action")
@@ -36,7 +52,7 @@ class Rootview(TemplateView):
         elif action == "cull":
             # TODO: Copynpaste (? possibly fine)
             num_boxes = int(request.POST.get("num_boxes"))
-            
+
             task_run = render_client.workflows.start_task(
                 "cull_box_datas", [num_boxes])
         elif action == "group":
@@ -53,7 +69,7 @@ class Rootview(TemplateView):
                 target_total_surface_area = constraints_surface_area * constraints_size,
                 leeway = constraints_leeway
             )
-            
+
             task_run = render_client.workflows.start_task(
                 "group_boxes", [asdict(constraints)]
             )
