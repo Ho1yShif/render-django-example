@@ -23,14 +23,17 @@ async def populate_box() -> Box:
     # with logfire.span("populate_box"):
     #     logfire.info("Populating box data")
     return Box(
-        name=fake.word(),
+        product_name=fake.word(),
         company=fake.company()
     )
 
-async def populate_dimensions_measurement(box: Box) -> list[DimensionsMeasurement]:
+@app.task
+async def populate_dimensions_measurement(ctx: TaskContext, box_id: int) -> list[DimensionsMeasurement]:
     """Creates dummy data for a dimensions measurement."""
     # with logfire.span("populate_dimensions_measurement"):
     #     logfire.info("Populating dimensions measurement")
+
+    box = await sync_to_async(Box.objects.get)(pk=box_id)
 
     scale_factor = math.exp(random.gauss(1, 2))
 
@@ -41,8 +44,12 @@ async def populate_dimensions_measurement(box: Box) -> list[DimensionsMeasuremen
         length_m = random.uniform(0.75, 1.25) * scale_factor
     )
 
-async def populate_weight_measurement(box: Box) -> list[WeightMeasurement]:
+@app.task
+async def populate_weight_measurement(ctx: TaskContext, box_id: int) -> list[WeightMeasurement]:
     """Creates dummy data for a weight measurement."""
+
+    box = await sync_to_async(Box.objects.get)(pk=box_id)
+    
     # with logfire.span("populate_weight_measurement"):
     #     logfire.info("Populating weight measurement")
     return WeightMeasurement.objects.create(
@@ -57,12 +64,14 @@ async def populate_box_datas(ctx: TaskContext, num_boxes: int):
     #     logfire.info("Populating box datas", num_boxes=num_boxes)
     boxes = [await populate_box() for _ in range(num_boxes)]
 
+    # Create the boxes themselves
     await sync_to_async(Box.objects.bulk_create)(boxes)
 
+    # Create the box measurements
     tasks = []
     for box in boxes:
-        tasks.append(ctx.run(await populate_dimensions_measurement(box)))
-        tasks.append(ctx.run(await populate_weight_measurement(box)))
+        tasks.append(ctx.run(populate_dimensions_measurement, box,id))
+        tasks.append(ctx.run(populate_weight_measurement, box,id))
 
         # logfire.info("Populated and saved box data", num_boxes=num_boxes)
 

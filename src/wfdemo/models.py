@@ -50,13 +50,13 @@ class Box(models.Model):
     Represents a cardboard box to be sorted.
     """
 
-    name = models.CharField(max_length=128)
+    product_name = models.CharField(max_length=128)
     company = models.CharField(max_length=128)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self) -> str:
-        return f"{self.name}, {self.company}"
+        return f"{self.product_name}, {self.company}"
 
 class DimensionsMeasurement(models.Model):
     """
