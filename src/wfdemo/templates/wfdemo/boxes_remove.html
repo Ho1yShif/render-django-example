@@ -1,5 +1,5 @@
 <form id="amount-input" method="post" action="{% url 'remove-boxes' %}" hx-post="{% url 'remove-boxes' %}">
-    <h3>Add/Remove Boxes</h3>
+    <h3>Remove boxes</h3>
     {% csrf_token %}
     <div class="flex items-end gap-3 my-4">
         <label class="flex flex-col items-center gap-2 cursor-pointer">
