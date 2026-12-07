@@ -1,20 +1,22 @@
 <form id="amount-input" method="post" action="{% url 'remove-boxes' %}" hx-post="{% url 'remove-boxes' %}">
     <h3>Add/Remove Boxes</h3>
     {% csrf_token %}
-    <label>
-        <input type="radio" name="num_boxes" value="10" />
-        <div class="size-input size-input-1"></div>
-        10
-    </label>
-    <label>
-        <input type="radio" name="num_boxes" value="100" />
-        <div class="size-input size-input-2"></div>
-        100
-    </label>
-    <label>
-        <input type="radio" name="num_boxes" value="1000" />
-        <div class="size-input size-input-3"></div>
-        1000
-    </label>
+    <div class="flex items-end gap-3 my-4">
+        <label class="flex flex-col items-center gap-2 cursor-pointer">
+            <input type="radio" name="num_boxes" value="10" class="peer sr-only" />
+            <div class="size-6 border-2 border-slate-400 bg-slate-100 transition peer-checked:border-slate-800 peer-checked:bg-slate-700 peer-focus-visible:ring-2 peer-focus-visible:ring-slate-400 hover:border-slate-600 rounded-md"></div>
+            <span class="text-sm text-slate-600 peer-checked:font-semibold peer-checked:text-slate-900">10</span>
+        </label>
+        <label class="flex flex-col items-center gap-2 cursor-pointer">
+            <input type="radio" name="num_boxes" value="100" class="peer sr-only" />
+            <div class="size-10 border-2 border-slate-400 bg-slate-100 transition peer-checked:border-slate-800 peer-checked:bg-slate-700 peer-focus-visible:ring-2 peer-focus-visible:ring-slate-400 hover:border-slate-600 rounded-md"></div>
+            <span class="text-sm text-slate-600 peer-checked:font-semibold peer-checked:text-slate-900">100</span>
+        </label>
+        <label class="flex flex-col items-center gap-2 cursor-pointer">
+            <input type="radio" name="num_boxes" value="1000" class="peer sr-only" />
+            <div class="size-14 border-2 border-slate-400 bg-slate-100 transition peer-checked:border-slate-800 peer-checked:bg-slate-700 peer-focus-visible:ring-2 peer-focus-visible:ring-slate-400 hover:border-slate-600 rounded-md"></div>
+            <span class="text-sm text-slate-600 peer-checked:font-semibold peer-checked:text-slate-900">1000</span>
+        </label>
+    </div>
     <button class="border border-slate-400 px-4 py-2 bg-slate-50">Cull boxes</button>
 </form>
