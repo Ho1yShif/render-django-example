@@ -2,7 +2,7 @@
  {% load django_htmx %}
 {% load tailwind_tags %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="w-full">
 <head>
     <title>{% block title %}{% endblock %}</title>
     <meta charset="UTF-8">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{% static 'renderdemo/style.css' %}">
 </head>
 
-<body class="" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+<body class="w-full" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
     {% block content %}{% endblock %}
 </body>
 </html>

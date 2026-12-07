@@ -61,7 +61,7 @@ async def populate_box_datas(ctx: TaskContext, num_boxes: int):
 
     tasks = []
     for box in boxes:
-        tasks.append(ctx.run(populate_dimensions_measurement(box)))
+        tasks.append(ctx.run(await populate_dimensions_measurement(box)))
         tasks.append(ctx.run(await populate_weight_measurement(box)))
 
         # logfire.info("Populated and saved box data", num_boxes=num_boxes)
@@ -78,8 +78,7 @@ def _cull_box_datas(num_boxes: int):
 @app.task
 async def cull_box_datas(_: TaskContext, num_boxes: int):
     """Deletes a specified number of boxes from the end of database."""
-    
+
     await sync_to_async(_cull_box_datas)(num_boxes)
 
     # The measurements will be automatically removed thanks to their foreign keys.
-    
