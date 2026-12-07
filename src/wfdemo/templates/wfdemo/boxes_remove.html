@@ -1,8 +1,6 @@
-<form id="amount-input" method="post" action="{% url 'root' %}">
+<form id="amount-input" method="post" action="{% url 'remove-boxes' %}" hx-post="{% url 'remove-boxes' %}">
     <h3>Add/Remove Boxes</h3>
-
     {% csrf_token %}
-
     <label>
         <input type="radio" name="num_boxes" value="10" />
         <div class="size-input size-input-1"></div>
@@ -18,6 +16,5 @@
         <div class="size-input size-input-3"></div>
         1000
     </label>
-
-    <button hx-post="/cull" hx-trigger="click" hx-target="body" hx-swap="outerHTML" class="border border-slate-400 px-4 py-2 bg-slate-50">Cull boxes</button>
+    <button class="border border-slate-400 px-4 py-2 bg-slate-50">Cull boxes</button>
 </form>
