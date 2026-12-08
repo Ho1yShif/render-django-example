@@ -3,8 +3,6 @@ from dataclasses import asdict
 from django.shortcuts import render
 from django.views.generic import TemplateView
 
-import logging
-
 from render import Render
 
 from wfdemo.models import Box

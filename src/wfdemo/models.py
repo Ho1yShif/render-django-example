@@ -50,6 +50,7 @@ class Box(models.Model):
     Represents a cardboard box to be sorted.
     """
 
+    # The product's display name
     product_name = models.CharField(max_length=128)
     company = models.CharField(max_length=128)
 

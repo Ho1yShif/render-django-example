@@ -37,7 +37,7 @@ async def populate_dimensions_measurement(ctx: TaskContext, box_id: int) -> list
 
     scale_factor = math.exp(random.gauss(1, 2))
 
-    return DimensionsMeasurement.objects.create(
+    await sync_to_async(DimensionsMeasurement.objects.create)(
         box=box,
         width_m = random.uniform(0.75, 1.25) * scale_factor,
         height_m = random.uniform(0.75, 1.25) * scale_factor,
@@ -52,7 +52,7 @@ async def populate_weight_measurement(ctx: TaskContext, box_id: int) -> list[Wei
     
     # with logfire.span("populate_weight_measurement"):
     #     logfire.info("Populating weight measurement")
-    return WeightMeasurement.objects.create(
+    await sync_to_async(WeightMeasurement.objects.create)(
         box=box,
         mass_kg = random.gauss(5, 2.5)
     )
@@ -70,13 +70,11 @@ async def populate_box_datas(ctx: TaskContext, num_boxes: int):
     # Create the box measurements
     tasks = []
     for box in boxes:
-        tasks.append(ctx.run(populate_dimensions_measurement, box,id))
-        tasks.append(ctx.run(populate_weight_measurement, box,id))
+        tasks.append(ctx.run(populate_dimensions_measurement, box.id))
+        tasks.append(ctx.run(populate_weight_measurement, box.id))
 
         # logfire.info("Populated and saved box data", num_boxes=num_boxes)
 
-    # TODO:
-    # process_batch()
     await asyncio.gather(*tasks)
 
 def _cull_box_datas(num_boxes: int):
