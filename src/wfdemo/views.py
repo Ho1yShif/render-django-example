@@ -1,3 +1,6 @@
+from twisted.web.domhelpers import _get
+from django.utils.translation.trans_null import _
+import os
 from dataclasses import asdict
 
 from django.shortcuts import render
@@ -10,6 +13,14 @@ from wrapt import async_to_sync
 from wfdemo.models import Box
 from wfdemo.tasks.aggregate import GroupingConstraints
 
+def _get_task_slug(task_name: str) -> str:
+    """Return the identifier used to start a workflow task.
+    """
+    service_name = os.environ.get("RENDER_SERVICE_NAME")
+    if service_name:
+        return f"{service_name}/{task_name}"
+    return task_name
+
 class AddBoxesView(TemplateView):
     template_name = "wfdemo/boxes_add.html"
 
@@ -17,7 +28,7 @@ class AddBoxesView(TemplateView):
         num_boxes = int(request.POST.get("num_boxes"))
         render_client = Render()
         task_run = render_client.workflows.start_task(
-            "populate_box_datas", [num_boxes])
+            _get_task_slug("populate_box_datas"), [num_boxes])
         return render(request, self.template_name, {"task_run": task_run})
 
 class RemoveBoxesView(TemplateView):
@@ -27,7 +38,7 @@ class RemoveBoxesView(TemplateView):
         num_boxes = int(request.POST.get("num_boxes"))
         render_client = Render()
         task_run = render_client.workflows.start_task(
-            "cull_box_datas", [num_boxes])
+            _get_task_slug("cull_box_datas"), [num_boxes])
         return render(request, self.template_name, {"task_run": task_run})
 
 class ConstraintsView(TemplateView):
@@ -50,7 +61,7 @@ class ConstraintsView(TemplateView):
 
         render_client = Render()
         details = render_client.workflows.start_task(
-            "group_boxes", [asdict(constraints)]
+            _get_task_slug("group_boxes"), [asdict(constraints)]
         )
 
         return render(request, self.template_name, {"task_run": details})
