@@ -24,6 +24,10 @@ CSRF_TRUSTED_ORIGINS = [
     os.environ.get("RENDER_EXTERNAL_URL"),
 ]
 
+if os.environ.get("RENDER_EXTERNAL_URL"):
+    CSRF_TRUSTED_ORIGINS.append(os.environ.get("RENDER_EXTERNAL_URL"))
+
+
 # This simple Django utility allows you to utilize the
 # 12factor inspired DATABASE_URL environment variable
 # https://www.12factor.net/backing-services
