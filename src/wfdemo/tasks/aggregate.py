@@ -64,7 +64,7 @@ class GroupingConstraints:
     target_total_surface_area: float | None
     leeway: float | None
 
-async def evaluate_box(box: Box, constraints: GroupingConstraints) -> float:
+def evaluate_box(box: Box, constraints: GroupingConstraints) -> float:
     """Calculates how well a box fits the constraints.
     
     Averages the difference of all measurements from the ideal.
@@ -89,7 +89,7 @@ async def evaluate_box(box: Box, constraints: GroupingConstraints) -> float:
     return fit_error
 
 
-async def evaluate_group_candidate(group: list[Box], constraints: GroupingConstraints) -> int | None:
+def evaluate_group_candidate(group: list[Box], constraints: GroupingConstraints) -> int | None:
     """Calculates how well a group fits the constraints.
 
     Averages the difference of all boxes' measurements from the ideal.
@@ -114,13 +114,13 @@ async def evaluate_group_candidate(group: list[Box], constraints: GroupingConstr
         return None
     return worst_candidate_idx
 
-async def remove_group(boxes: list[Box], group_indices: list[int]):
+def remove_group(boxes: list[Box], group_indices: list[int]):
     """Removes a group from the list of boxes"""
     for idx in group_indices.sort(reverse=True):
         # Remove in reverse order so the indices don't muddle the deletion
         del boxes[idx]
 
-async def resample_box(boxes: list[Box], group: list[Box], group_indices: list[int], group_idx: int):
+def resample_box(boxes: list[Box], group: list[Box], group_indices: list[int], group_idx: int):
     """Removes a bad candidate from the current group.
     
     Swap it with a random other box so the start doesn't get clogged up by bad candidates
@@ -144,10 +144,11 @@ async def resample_box(boxes: list[Box], group: list[Box], group_indices: list[i
     # No need to change its group index as it retains its index in the boxes list.
 
 @app.task
-async def group_boxes(_: TaskContext, constraints: GroupingConstraints) -> tuple[list[BoxGroup], list[Box]]:
+async def group_boxes(_: TaskContext, _constraints: GroupingConstraints) -> tuple[list[BoxGroup], list[Box]]:
     """Groups the given boxes at a reasonable level *not perfect*, into a list of groups, and a list of outliers."""
     boxes = Box.objects.all()
 
+    constraints = GroupingConstraints(**_constraints) # Convert from a dictionary back to an object to access
     threshold = constraints.leeway
     group_size = constraints.group_size
 
