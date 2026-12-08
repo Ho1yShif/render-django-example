@@ -16,12 +16,15 @@ DEBUG = False
 SECRET_KEY = os.environ.get("SECRET_KEY")
 
 ALLOWED_HOSTS = [
-    os.environ.get("RENDER_EXTERNAL_HOSTNAME"),
+    os.environ.get("RENDER_EXTERNAL_HOSTNAME", "anomaly.ltd"),
+    ".onrender.com",
 ]
+
 
 # CSRF settings for development with ngrok
 CSRF_TRUSTED_ORIGINS = [
-    os.environ.get("RENDER_EXTERNAL_URL"),
+    os.environ.get("RENDER_EXTERNAL_URL", "https://www.anomaly.ltd"),
+    "https://*.onrender.com",
 ]
 
 if os.environ.get("RENDER_EXTERNAL_URL"):
