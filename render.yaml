@@ -6,7 +6,7 @@ envVarGroups:
       - key: LOGFIRE_API_KEY
         sync: false
       - key: DJANGO_SETTINGS_MODULE
-        value: rango.settings.render
+        value: renderdemo.settings.render
       - key: LOGIRE_ENV
         value: render
       - key: SECRET_KEY
@@ -23,8 +23,8 @@ projects:
           - name: django-render-demo-db
             region: singapore
             plan: basic-256mb
-            databaseName: rango
-            user: rango
+            databaseName: djangodemo
+            user: djangodemo
         services:
           - type: web
             plan: standard
@@ -32,7 +32,7 @@ projects:
             runtime: python
             region: singapore
             buildCommand: "./bin/build.sh"
-            startCommand: "cd src && uv run gunicorn rango.asgi:application -k uvicorn.workers.UvicornWorker"
+            startCommand: "cd src && uv run gunicorn renderdemo.asgi:application -k uvicorn.workers.UvicornWorker"
             envVars:
               - fromGroup: django-render-demo
               - key: PYTHON_VERSION
@@ -43,3 +43,19 @@ projects:
                   property: connectionString
               - key: WEB_CONCURRENCY
                 value: 4
+          # Render Workflows - no service-level plan, compute is set per task in code
+          - type: workflow
+            name: django-render-demo-workflows
+            runtime: python
+            region: singapore
+            repo: https://github.com/anomaly/render-django-example.git
+            buildCommand: "uv sync --frozen"
+            startCommand: "./bin/run_workflows.sh"
+            envVars:
+              - fromGroup: django-render-demo
+              - key: PYTHON_VERSION
+                value: 3.14.3
+              - key: DATABASE_URL
+                fromDatabase:
+                  name: django-render-demo-db
+                  property: connectionString

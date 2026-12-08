@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('busybee', '0002_log'),
+        ('wfdemo', '0002_log'),
     ]
 
     operations = [
@@ -57,7 +57,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='hourlyweather',
             name='city',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='hourly_readings', to='busybee.city'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='hourly_readings', to='wfdemo.city'),
         ),
         migrations.AddIndex(
             model_name='hourlyweather',

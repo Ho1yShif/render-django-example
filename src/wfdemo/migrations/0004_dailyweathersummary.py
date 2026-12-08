@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('busybee', '0003_city_hourlyweather_delete_log_and_more'),
+        ('wfdemo', '0003_city_hourlyweather_delete_log_and_more'),
     ]
 
     operations = [
@@ -25,7 +25,7 @@ class Migration(migrations.Migration):
                 ('precipitation_total_mm', models.FloatField(help_text='Total precipitation over the day in millimetres.')),
                 ('dominant_condition', models.CharField(choices=[('clear', 'Clear'), ('partly_cloudy', 'Partly cloudy'), ('cloudy', 'Cloudy'), ('rain', 'Rain'), ('thunderstorm', 'Thunderstorm'), ('snow', 'Snow'), ('fog', 'Fog')], help_text='The most frequent hourly condition for the day.', max_length=16)),
                 ('reading_count', models.PositiveSmallIntegerField(default=0, help_text='Number of hourly readings this summary is based on.')),
-                ('city', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='daily_summaries', to='busybee.city')),
+                ('city', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='daily_summaries', to='wfdemo.city')),
             ],
             options={
                 'verbose_name_plural': 'daily weather summaries',

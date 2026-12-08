@@ -1,0 +1,51 @@
+<div id="control-panel" class="section">
+    <form method="post" action="{% url 'constraints' %}" hx-post="{% url 'constraints' %}">
+        <h3>Constraints</h3>
+        <div class="flex flex-col gap-2 my-4 max-w-md">
+            <div class="constraint flex items-center gap-3 rounded-md border-2 border-slate-400 bg-slate-100 px-3 py-2 transition hover:border-slate-600 has-checked:border-slate-800">
+                <input type="checkbox" checked class="size-4 shrink-0 cursor-pointer rounded accent-slate-700" />
+
+                <label class="flex flex-1 items-center justify-between gap-3 text-sm text-slate-600 cursor-pointer">
+                    Average volume
+                    <input type="range" name="constraints_volume" min="1" max="3" step="0.1" class="w-40 cursor-pointer accent-slate-700" />
+                </label>
+            </div>
+            <div class="constraint flex items-center gap-3 rounded-md border-2 border-slate-400 bg-slate-100 px-3 py-2 transition hover:border-slate-600 has-checked:border-slate-800">
+                <input type="checkbox" class="size-4 shrink-0 cursor-pointer rounded accent-slate-700" />
+
+                <label class="flex flex-1 items-center justify-between gap-3 text-sm text-slate-600 cursor-pointer">
+                    Average weight
+                    <input type="range" name="constraints_weight" min="2" max="10" step="0.5" class="w-40 cursor-pointer accent-slate-700" />
+                </label>
+            </div>
+            <div class="constraint flex items-center gap-3 rounded-md border-2 border-slate-400 bg-slate-100 px-3 py-2 transition hover:border-slate-600 has-checked:border-slate-800">
+                <input type="checkbox" class="size-4 shrink-0 cursor-pointer rounded accent-slate-700" />
+
+                <label class="flex flex-1 items-center justify-between gap-3 text-sm text-slate-600 cursor-pointer">
+                    Average surface area
+                    <input type="range" name="constraints_surface_area" min="1" max="3" step="0.2" class="w-40 cursor-pointer accent-slate-700" />
+                </label>
+            </div>
+
+            <!-- TODO: leeway-constraint class name needs to be renamed to group-size-constraint -->
+            <div class="constraint leeway-constraint flex items-center gap-3 rounded-md border-2 border-slate-400 bg-slate-100 px-3 py-2 transition hover:border-slate-600 has-checked:border-slate-800">
+                <input type="checkbox" checked class="size-4 shrink-0 cursor-pointer rounded accent-slate-700" />
+
+                <label class="flex flex-1 items-center justify-between gap-3 text-sm text-slate-600 cursor-pointer">
+                    Group size
+                    <input type="range" name="constraints_size" min="0" max="20" step="1" class="w-40 cursor-pointer accent-slate-700" />
+                </label>
+            </div>
+            <div class="constraint flex items-center gap-3 rounded-md border-2 border-slate-400 bg-slate-100 px-3 py-2 transition hover:border-slate-600 has-checked:border-slate-800">
+                <input type="checkbox" checked class="size-4 shrink-0 cursor-pointer rounded accent-slate-700" />
+
+                <label class="flex flex-1 items-center justify-between gap-3 text-sm text-slate-600 cursor-pointer">
+                    Leeway
+                    <input type="range" name="constraints_leeway" min="0.1" max="1" step="0.1" class="w-40 cursor-pointer accent-slate-700" />
+                </label>
+            </div>
+        </div>
+
+        <button class="border border-slate-400 px-4 py-2 bg-slate-50 group-btn">Group Boxes</button>
+    </form>
+</div>

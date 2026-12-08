@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Workflow Demo{% endblock %}
+{% block content %}
+
+<h1 class="text-align-center">Dashboard</h1>
+<div class="flex w-full">
+    <div class="flex flex-col">
+        <div hx-get="{% url 'add-boxes' %}" hx-trigger="load">
+        </div>
+        <div hx-get="{% url 'remove-boxes' %}" hx-trigger="load">
+        </div>
+        <div hx-get="{% url 'constraints' %}" hx-trigger="load">
+        </div>
+    </div>
+    <div hx-get="{% url 'show-boxes' %}" hx-trigger="every 2s">
+    </div>
+
+</div>
+
+{% endblock %}
