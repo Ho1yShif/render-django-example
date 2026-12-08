@@ -33,10 +33,7 @@ class RemoveBoxesView(TemplateView):
 class ConstraintsView(TemplateView):
     template_name = "wfdemo/constraints.html"
 
-    async def get(self, request):
-        return render(request, self.template_name)
-
-    async def post(self, request, *args, **kwargs):
+    def post(self, request, *args, **kwargs):
         constraints_size = int(request.POST.get("constraints_size"))
         constraints_volume = float(request.POST.get("constraints_volume"))
         constraints_weight = float(request.POST.get("constraints_weight"))
@@ -52,12 +49,11 @@ class ConstraintsView(TemplateView):
         )
 
         render_client = Render()
-        details = await render_client.workflows.run_task(
+        details = render_client.workflows.start_task(
             "group_boxes", [asdict(constraints)]
         )
 
-        groups, outliers = details.results
-        return {"groups": groups, "outliers": outliers}
+        return render(request, self.template_name, {"task_run": details})
 
 class ShowBoxesView(TemplateView):
     template_name = "wfdemo/boxes_list.html"
