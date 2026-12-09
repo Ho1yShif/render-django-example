@@ -6,7 +6,10 @@ import logfire
 from faker import Faker
 
 from asgiref.sync import sync_to_async
-from render_sdk import TaskContext, Workflows
+from render_sdk import (
+    TaskContext,
+    Workflows,
+)
 
 from wfdemo.models import (
     Box,
