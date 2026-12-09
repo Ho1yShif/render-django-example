@@ -67,10 +67,16 @@ async def populate_box_datas(ctx: TaskContext, num_boxes: int):
 Since Render Workflows tasks must be run asynchronously, you will need to use `sync_to_async` to run synchronous code, such as Django ORM operations. In the above example, we create a bunch of `Box` objects and bullk insert them
 
 ```python
-    await sync_to_async(Box.objects.bulk_create)(boxes)
+await sync_to_async(Box.objects.bulk_create)(boxes)
 ```
 
 ## Aggregating the Workflows
+
+Finally we use `Workflows.from_workflows` to create the app that will aggregate all the Workflows tasks into a single app.
+
+!!! note
+
+    For illustrative purposes the following snippets of code are from the the `render_workflows_worker` command.
 
 ```python
 from render_sdk import Workflows
@@ -84,6 +90,7 @@ app = Workflows.from_workflows(
 )
 ```
 
+And finally the `handle` method would start the app. Your deployment should kick this Django command off to register the tasks.
 
 ```python
 from django.core.management.base import BaseCommand
@@ -100,7 +107,7 @@ class Command(BaseCommand):
 
 ## Putting it together
 
-
+We use a wrapper shell script to kick off the Django command. In our case we use `uv` to run the command. You will notice in the section step that our build step for the workflows simply restores packages using `uv sync --frozen`.
 
 ```sh
 #!/usr/bin/env bash
@@ -111,9 +118,9 @@ set -o errexit
 uv run python src/manage.py render_workflows_worker
 ```
 
+Render Blueprint would then use the shell script as a the `startCommand`. 
 
-
-Blueprint:
+To give Django the same context as the web application make sure that it's got access to the database connection and other secrets and connection strings (e.g. Key value store).
 
 ```yaml
   - type: workflow
@@ -134,8 +141,9 @@ Blueprint:
 ```
 
 
-
 ## Kicking off the Workflows from Django views
+
+You can kick off the workflows from your Django views using the `Render` client. Remember that Django views are synchronous by default, so be sure to [call the `sync` functions](https://render.com/docs/workflows-running#4-trigger-a-task-run) to star the tasks.
 
 ```python
 from django.shortcuts import render
@@ -152,6 +160,20 @@ class AddBoxesView(TemplateView):
         task_run = render_client.workflows.start_task(
             _get_task_slug("populate_box_datas"), [num_boxes])
         return render(request, self.template_name, {"task_run": task_run})
+```
+
+!!! warning
+
+    Your web server instance will need access to a [Render API key](https://render.com/docs/workflows-running#first-create-an-api-key).
+
+```python
+def _get_task_slug(task_name: str) -> str:
+    """Return the identifier used to start a workflow task.
+    """
+    if not settings.DEBUG:
+        return f"django-render-demo-workflows/{task_name}"
+    return task_name
+
 ```
 
 !!! warning
