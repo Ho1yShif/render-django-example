@@ -49,7 +49,7 @@ async def populate_weight_measurement(ctx: TaskContext, box_id: int) -> list[Wei
     """Creates dummy data for a weight measurement."""
 
     box = await sync_to_async(Box.objects.get)(pk=box_id)
-    
+
     # with logfire.span("populate_weight_measurement"):
     #     logfire.info("Populating weight measurement")
     await sync_to_async(WeightMeasurement.objects.create)(

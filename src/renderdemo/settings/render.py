@@ -20,7 +20,6 @@ ALLOWED_HOSTS = [
     ".onrender.com",
 ]
 
-
 # CSRF settings for development with ngrok
 CSRF_TRUSTED_ORIGINS = [
     os.environ.get("RENDER_EXTERNAL_URL", "https://www.anomaly.ltd"),

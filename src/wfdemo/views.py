@@ -5,6 +5,7 @@ from dataclasses import asdict
 
 from django.shortcuts import render
 from django.views.generic import TemplateView
+from django.conf import settings
 
 from render import Render
 from render_sdk import TaskContext
@@ -16,9 +17,8 @@ from wfdemo.tasks.aggregate import GroupingConstraints
 def _get_task_slug(task_name: str) -> str:
     """Return the identifier used to start a workflow task.
     """
-    service_name = os.environ.get("RENDER_SERVICE_NAME")
-    if service_name:
-        return f"{service_name}/{task_name}"
+    if not settings.DEBUG:
+        return f"django-render-demo-workflows/{task_name}"
     return task_name
 
 class AddBoxesView(TemplateView):
