@@ -1,5 +1,3 @@
-from twisted.web.domhelpers import _get
-from django.utils.translation.trans_null import _
 import os
 from dataclasses import asdict
 
