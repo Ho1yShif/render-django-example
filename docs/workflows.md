@@ -1,32 +1,32 @@
 # Render Workflows
 
-Our objective in this guide is to show how you can use Render Workflows with a Django context. Every portion of a Django application is aware of the Django context, which uses the settings to configure various aspects like database connections, migrations, etc.
+This guide shows how to use Render Workflows within a Django context. Every part of a Django application is aware of the Django context, which uses your settings to configure things like database connections and migrations.
 
-The following is an approach you can take to run Render Workflows and have access to the Django context.
+The following approach lets you run Render Workflows with full access to the Django context.
 
 !!! note
 
-    The code referenced in this section can be found in the app `wfdemo` in `src/wfdemo` 
+    The code referenced in this section can be found in the `wfdemo` app in `src/wfdemo`.
 
 ## Problem domain
 
-To demonstrate the use of Render Workflows, we have created a simple Django app that models a warehouse full of boxes. The simple user interface allows you to:
+To demonstrate Render Workflows, we have created a simple Django app that models a warehouse full of boxes. Its user interface allows you to:
 
 - Populate the warehouse with boxes
 - Take boxes away
-- Reorganise the boxes using various contraints
+- Reorganise the boxes using various constraints
 
-Each action via the web interface will trigger a workflow run, which uses a combiantion tasks and sub tasks.
+Each action in the web interface triggers a workflow run, which uses a combination of tasks and subtasks.
 
 ## Design
 
-In this example we are going to demonstration a [workflow setup](https://render.com/docs/workflows-sdk-python#workflow-setup) which lets you define multiple workflow applications (so you can split up the tasks into multiple packages) and then use [from_workflows](https://render.com/docs/workflows-sdk-python#workflows-from-workflows) to aggregate them into a single  application.
+In this example, we demonstrate a [workflow setup](https://render.com/docs/workflows-sdk-python#workflow-setup) that lets you define multiple workflow applications (so you can split your tasks across multiple packages) and then use [`from_workflows`](https://render.com/docs/workflows-sdk-python#workflows-from-workflows) to aggregate them into a single application.
 
-We will then use a [custom Django command](https://docs.djangoproject.com/en/6.1/howto/custom-management-commands/) to trigger the Workflows, so it register when its deployed to Render.
+We then use a [custom Django command](https://docs.djangoproject.com/en/6.1/howto/custom-management-commands/) to start the Workflows app, so that its tasks are registered when it's deployed to Render.
 
 ### Defining the Workflows and Tasks
 
-For the sake of this example, we have two packages in our `tasks` package called `populate` and `aggregate`. Each package defines a Render Workflows app and attaches tasks to it.
+In this example, our `tasks` package contains two modules: `populate` and `aggregate`. Each module defines a Render Workflows app and attaches tasks to it.
 
 ```python
 from asgiref.sync import sync_to_async
@@ -64,7 +64,7 @@ async def populate_box_datas(ctx: TaskContext, num_boxes: int):
     await asyncio.gather(*tasks)
 ```
 
-Since Render Workflows tasks must be run asynchronously, you will need to use `sync_to_async` to run synchronous code, such as Django ORM operations. In the above example, we create a bunch of `Box` objects and bullk insert them
+Since Render Workflows tasks run asynchronously, you need to use `sync_to_async` to run synchronous code such as Django ORM operations. In the example above, we create a number of `Box` objects and bulk insert them:
 
 ```python
 await sync_to_async(Box.objects.bulk_create)(boxes)
@@ -72,11 +72,11 @@ await sync_to_async(Box.objects.bulk_create)(boxes)
 
 ## Aggregating the Workflows
 
-Finally we use `Workflows.from_workflows` to create the app that will aggregate all the Workflows tasks into a single app.
+Next, we use `Workflows.from_workflows` to create an app that aggregates all of the Workflows tasks into a single app.
 
 !!! note
 
-    For illustrative purposes the following snippets of code are from the the `render_workflows_worker` command.
+    For illustrative purposes, the following code snippets are taken from the `render_workflows_worker` command.
 
 ```python
 from render_sdk import Workflows
@@ -90,7 +90,7 @@ app = Workflows.from_workflows(
 )
 ```
 
-And finally the `handle` method would start the app. Your deployment should kick this Django command off to register the tasks.
+Finally, the command's `handle` method starts the app. Your deployment should run this Django command to register the tasks.
 
 ```python
 from django.core.management.base import BaseCommand
@@ -107,7 +107,7 @@ class Command(BaseCommand):
 
 ## Putting it together
 
-We use a wrapper shell script to kick off the Django command. In our case we use `uv` to run the command. You will notice in the section step that our build step for the workflows simply restores packages using `uv sync --frozen`.
+We use a wrapper shell script to kick off the Django command, using `uv` to run it. You will notice in the Blueprint below that the build step for the workflows simply restores packages using `uv sync --frozen`.
 
 ```sh
 #!/usr/bin/env bash
@@ -118,9 +118,9 @@ set -o errexit
 uv run python src/manage.py render_workflows_worker
 ```
 
-Render Blueprint would then use the shell script as a the `startCommand`. 
+The Render Blueprint then uses the shell script as the `startCommand`.
 
-To give Django the same context as the web application make sure that it's got access to the database connection and other secrets and connection strings (e.g. Key value store).
+To give Django the same context as the web application, make sure the workflow service has access to the database connection and any other secrets and connection strings (e.g. a Key Value store).
 
 ```yaml
   - type: workflow
@@ -143,7 +143,7 @@ To give Django the same context as the web application make sure that it's got a
 
 ## Kicking off the Workflows from Django views
 
-You can kick off the workflows from your Django views using the `Render` client. Remember that Django views are synchronous by default, so be sure to [call the `sync` functions](https://render.com/docs/workflows-running#4-trigger-a-task-run) to star the tasks.
+You can kick off the workflows from your Django views using the `Render` client. Remember that Django views are synchronous by default, so be sure to [call the synchronous functions](https://render.com/docs/workflows-running#4-trigger-a-task-run) to start the tasks.
 
 ```python
 from django.shortcuts import render
@@ -166,6 +166,8 @@ class AddBoxesView(TemplateView):
 
     Your web server instance will need access to a [Render API key](https://render.com/docs/workflows-running#first-create-an-api-key).
 
+The `_get_task_slug` helper prefixes the task name with the workflow service's name when running on Render:
+
 ```python
 def _get_task_slug(task_name: str) -> str:
     """Return the identifier used to start a workflow task.
@@ -178,5 +180,5 @@ def _get_task_slug(task_name: str) -> str:
 
 !!! warning
 
-    Django exposes a shortcut called `render` which is often used to render a template and return an HTTP response.
-    Ensure that you don't override that by accidentially initialising the `Render` API client to a variable called `render` in your handlers.
+    Django provides a shortcut called `render`, which is commonly used to render a template and return an HTTP response.
+    Make sure you don't shadow it by accidentally assigning the `Render` API client to a variable called `render` in your handlers.
