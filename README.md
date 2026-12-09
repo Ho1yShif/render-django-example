@@ -102,3 +102,4 @@ These are useful to peek into the queues:
 ## Resources
 - [Deploy a Django App on Render](https://render.com/docs/deploy-django)
 - [Pydantic Agents](https://github.com/Ho1yShif/pydantic-agents-workflows) by [@Ho1yShif](https://github.com/Ho1yShif)
+- [Webhook workflow](https://github.com/render-examples/webhook-workflow) - demo project by Render crew
