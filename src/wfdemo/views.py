@@ -1,5 +1,4 @@
 import logging
-import os
 from dataclasses import asdict
 
 from django.shortcuts import render
@@ -8,8 +7,6 @@ from django.conf import settings
 
 from render import Render
 from render.client.errors import RenderError
-from render_sdk import TaskContext
-from wrapt import async_to_sync
 
 from wfdemo.models import Box
 from wfdemo.tasks.aggregate import GroupingConstraints
