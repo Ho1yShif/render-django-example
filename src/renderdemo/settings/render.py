@@ -67,7 +67,6 @@ ANYMAIL = {
 }
 
 # Render can add a suffix to the workflow slug, so read it from the environment.
-# Task slugs have the format "{workflow-slug}/{task-name}".
 WORKFLOW_SLUG = os.environ["WORKFLOW_SLUG"]
 
 # Send log records, including request errors, to the console so they

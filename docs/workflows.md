@@ -173,7 +173,7 @@ Render can add a suffix to the slug, so the Blueprint sets `WORKFLOW_SLUG` on th
 def _get_task_slug(task_name: str) -> str:
     """Return the identifier used to start a workflow task.
     """
-    if not settings.DEBUG:
+    if settings.WORKFLOW_SLUG:
         return f"{settings.WORKFLOW_SLUG}/{task_name}"
     return task_name
 
