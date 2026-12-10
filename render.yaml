@@ -7,7 +7,7 @@ envVarGroups:
         sync: false
       - key: DJANGO_SETTINGS_MODULE
         value: renderdemo.settings.render
-      - key: LOGIRE_ENV
+      - key: LOGFIRE_ENVIRONMENT
         value: render
       - key: SECRET_KEY
         generateValue: true
