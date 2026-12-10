@@ -1,3 +1,4 @@
+import logging
 import os
 from dataclasses import asdict
 
@@ -6,11 +7,14 @@ from django.views.generic import TemplateView
 from django.conf import settings
 
 from render import Render
+from render.client.errors import RenderError
 from render_sdk import TaskContext
 from wrapt import async_to_sync
 
 from wfdemo.models import Box
 from wfdemo.tasks.aggregate import GroupingConstraints
+
+logger = logging.getLogger(__name__)
 
 def _get_task_slug(task_name: str) -> str:
     """Return the identifier used to start a workflow task.
@@ -19,25 +23,37 @@ def _get_task_slug(task_name: str) -> str:
         return f"{settings.WORKFLOW_SLUG}/{task_name}"
     return task_name
 
+def _start_task(request, template_name: str, task_name: str, input_data: list):
+    """Start a workflow task and render the template.
+
+    If the Render API rejects the request, log the error and show it on the
+    page with status 502.
+    """
+    try:
+        task_run = Render().workflows.start_task(_get_task_slug(task_name), input_data)
+    except RenderError:
+        logger.exception("Could not start workflow task %s", task_name)
+        return render(
+            request,
+            template_name,
+            {"error": "Could not start the workflow task. Try again later."},
+            status=502,
+        )
+    return render(request, template_name, {"task_run": task_run})
+
 class AddBoxesView(TemplateView):
     template_name = "wfdemo/boxes_add.html"
 
     def post(self, request, *args, **kwargs):
         num_boxes = int(request.POST.get("num_boxes"))
-        render_client = Render()
-        task_run = render_client.workflows.start_task(
-            _get_task_slug("populate_box_datas"), [num_boxes])
-        return render(request, self.template_name, {"task_run": task_run})
+        return _start_task(request, self.template_name, "populate_box_datas", [num_boxes])
 
 class RemoveBoxesView(TemplateView):
     template_name = "wfdemo/boxes_remove.html"
 
     def post(self, request, *args, **kwargs):
         num_boxes = int(request.POST.get("num_boxes"))
-        render_client = Render()
-        task_run = render_client.workflows.start_task(
-            _get_task_slug("cull_box_datas"), [num_boxes])
-        return render(request, self.template_name, {"task_run": task_run})
+        return _start_task(request, self.template_name, "cull_box_datas", [num_boxes])
 
 class ConstraintsView(TemplateView):
     template_name = "wfdemo/constraints.html"
@@ -57,12 +73,7 @@ class ConstraintsView(TemplateView):
             leeway = constraints_leeway
         )
 
-        render_client = Render()
-        details = render_client.workflows.start_task(
-            _get_task_slug("group_boxes"), [asdict(constraints)]
-        )
-
-        return render(request, self.template_name, {"task_run": details})
+        return _start_task(request, self.template_name, "group_boxes", [asdict(constraints)])
 
 class ShowBoxesView(TemplateView):
     template_name = "wfdemo/boxes_list.html"
