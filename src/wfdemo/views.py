@@ -16,7 +16,7 @@ def _get_task_slug(task_name: str) -> str:
     """Return the identifier used to start a workflow task.
     """
     if not settings.DEBUG:
-        return f"django-render-demo-workflows/{task_name}"
+        return f"{settings.WORKFLOW_SLUG}/{task_name}"
     return task_name
 
 class AddBoxesView(TemplateView):

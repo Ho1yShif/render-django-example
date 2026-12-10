@@ -41,6 +41,12 @@ projects:
                 fromDatabase:
                   name: django-render-demo-db
                   property: connectionString
+              # Render can add a suffix to the workflow slug, so read it from the workflow service.
+              - key: WORKFLOW_SLUG
+                fromService:
+                  type: workflow
+                  name: django-render-demo-workflows
+                  property: slug
               - key: WEB_CONCURRENCY
                 value: 4
           # Render Workflows - no service-level plan, compute is set per task in code
